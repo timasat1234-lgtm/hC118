@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://du5h2gttu1l0l"]
+
+[ext_resource type="Script" uid="uid://cbj63vd8eccpo" path="res://script/main_menu.gd" id="1_06t4h"]
+[ext_resource type="Texture2D" uid="uid://gsi3v47lcwvk" path="res://snow_bg_x8.png" id="2_jix8l"]
+[ext_resource type="AudioStream" uid="uid://b2nicfaes6ovq" path="res://zitronsound-christmas-village.mp3" id="3_fu7sn"]
+
+[node name="main menu" type="Control" unique_id=504614039]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06t4h")
+
+[node name="Background" type="ColorRect" parent="." unique_id=425544010]
+layout_mode = 0
+offset_right = 1177.0
+offset_bottom = 673.0
+color = Color(0.33962998, 0.5971462, 1.4190066, 1)
+
+[node name="DimOverlay" type="ColorRect" parent="." unique_id=25863800]
+layout_mode = 0
+offset_right = 1181.0
+offset_bottom = 682.0
+color = Color(0, 0, 0, 0.14901961)
+
+[node name="SnowBgX8" type="Sprite2D" parent="." unique_id=527373126]
+position = Vector2(572, 309)
+texture = ExtResource("2_jix8l")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=839482069]
+layout_mode = 0
+offset_left = -2.0
+offset_top = -1.0
+offset_right = 1179.0
+offset_bottom = 677.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1870607993]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="играть" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1726558770]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9747184, 0.8877129, 2.3102762e-06, 1)
+theme_override_colors/font_focus_color = Color(0.99890274, 0.9459271, 0.8185304, 1)
+theme_override_font_sizes/font_size = 55
+text = "ИГРАТЬ"
+
+[node name="выход" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1936062436]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67040443, 0.20171282, 1.92523e-07, 1)
+theme_override_font_sizes/font_size = 55
+text = "ВЫЙТИ"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1701243032]
+stream = ExtResource("3_fu7sn")
+autoplay = true

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b2ospmbmmvf5o"]
+
+[ext_resource type="Script" uid="uid://cl8nx03e02f27" path="res://script/snowflake.gd" id="1_4hj1w"]
+[ext_resource type="Texture2D" uid="uid://cb1r1xk7rgb45" path="res://free-icon-snowflake-365862.png" id="2_bnus3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ghph"]
+size = Vector2(30.5, 31.5)
+
+[node name="Snowflake" type="Area2D" unique_id=350582795]
+position = Vector2(171, -5)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_4hj1w")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=273396523]
+position = Vector2(179, 536)
+scale = Vector2(0.056640655, 0.058593772)
+texture = ExtResource("2_bnus3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=592423305]
+position = Vector2(180.75, 536.75)
+shape = SubResource("RectangleShape2D_7ghph")

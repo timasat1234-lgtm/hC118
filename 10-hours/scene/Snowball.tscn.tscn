@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://clqan78ctcnt3"]
+
+[ext_resource type="Script" uid="uid://bkr3qrptslol1" path="res://script/sprite_2d.gd" id="1_dkqfs"]
+[ext_resource type="Texture2D" uid="uid://bb54ydfex873i" path="res://snowball_512.png" id="2_4ln8n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s1fef"]
+radius = 12.0415945
+
+[node name="Snowball" type="Area2D" unique_id=2136167031]
+script = ExtResource("1_dkqfs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1200167813]
+position = Vector2(59, 40.000015)
+scale = Vector2(0.0447998, 0.04858399)
+texture = ExtResource("2_4ln8n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1115273087]
+position = Vector2(58, 39)
+shape = SubResource("CircleShape2D_s1fef")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

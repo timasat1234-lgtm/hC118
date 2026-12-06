@@ -1,0 +1,248 @@
+[gd_scene format=3 uid="uid://7aoeul05702f"]
+
+[ext_resource type="Script" uid="uid://bvivy33btnd5p" path="res://script/spawner.gd" id="1_0tg4p"]
+[ext_resource type="PackedScene" uid="uid://c2o7y1bfss2b2" path="res://scene/player.tscn" id="1_pjass"]
+[ext_resource type="PackedScene" uid="uid://cgnsr1nlq1i18" path="res://scene/rat.tscn" id="2_hcb8y"]
+[ext_resource type="Texture2D" uid="uid://ovvj43r2wba" path="res://tree.png" id="2_txmk2"]
+[ext_resource type="Script" uid="uid://dptijnudtmwfq" path="res://script/tree.gd" id="2_w4qq1"]
+[ext_resource type="Texture2D" uid="uid://gsi3v47lcwvk" path="res://snow_bg_x8.png" id="3_jsnws"]
+[ext_resource type="PackedScene" uid="uid://6m1oh0p2o41s" path="res://character_body_2d.tscn" id="4_m5mgf"]
+[ext_resource type="PackedScene" uid="uid://clqan78ctcnt3" path="res://scene/Snowball.tscn.tscn" id="5_emkrx"]
+[ext_resource type="Script" uid="uid://b8b7slithifre" path="res://script/snowflake_spawner.gd" id="8_y3jn2"]
+[ext_resource type="PackedScene" uid="uid://b2ospmbmmvf5o" path="res://scene/snowflake.tscn" id="9_yur6x"]
+[ext_resource type="Script" uid="uid://dihno48tspkuu" path="res://script/king.gd" id="10_na5tu"]
+[ext_resource type="Texture2D" uid="uid://bjpjye7hbalxp" path="res://rats(1).png" id="11_jsnws"]
+[ext_resource type="AudioStream" uid="uid://j5yarqpra626" path="res://попадание во.wav" id="13_bqa5m"]
+[ext_resource type="AudioStream" uid="uid://i8fo20h5s02b" path="res://умирание.wav" id="14_a0bac"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khhxn"]
+size = Vector2(46, 89)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s1fef"]
+size = Vector2(129.375, 281.28125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qsuaf"]
+size = Vector2(1151, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_na5tu"]
+atlas = ExtResource("11_jsnws")
+region = Rect2(0, 0, 19, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jsnws"]
+atlas = ExtResource("11_jsnws")
+region = Rect2(19, 0, 19, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f345f"]
+atlas = ExtResource("11_jsnws")
+region = Rect2(38, 0, 19, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmyho"]
+atlas = ExtResource("11_jsnws")
+region = Rect2(0, 22, 19, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hnm4a"]
+atlas = ExtResource("11_jsnws")
+region = Rect2(19, 22, 19, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e4vd1"]
+atlas = ExtResource("11_jsnws")
+region = Rect2(38, 22, 19, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ol7uo"]
+atlas = ExtResource("11_jsnws")
+region = Rect2(38, 44, 19, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7xoa"]
+atlas = ExtResource("11_jsnws")
+region = Rect2(19, 44, 19, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vme25"]
+atlas = ExtResource("11_jsnws")
+region = Rect2(0, 44, 19, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqa5m"]
+atlas = ExtResource("11_jsnws")
+region = Rect2(38, 66, 19, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a0bac"]
+atlas = ExtResource("11_jsnws")
+region = Rect2(19, 66, 19, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1402k"]
+atlas = ExtResource("11_jsnws")
+region = Rect2(0, 66, 19, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s1fef"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_na5tu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jsnws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f345f")
+}],
+"loop": 1,
+"name": &"Down king",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tmyho")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hnm4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e4vd1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ol7uo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7xoa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vme25")
+}],
+"loop": 1,
+"name": &"Front king",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bqa5m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a0bac")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1402k")
+}],
+"loop": 1,
+"name": &"Up king",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oiypb"]
+size = Vector2(104, 152.5)
+
+[node name="World" type="Node2D" unique_id=1896731889]
+script = ExtResource("1_0tg4p")
+enemy_scene = ExtResource("2_hcb8y")
+
+[node name="SnowBgX8" type="Sprite2D" parent="." unique_id=2129987457]
+position = Vector2(536, 296)
+texture = ExtResource("3_jsnws")
+
+[node name="Player" parent="." unique_id=1787613736 instance=ExtResource("1_pjass")]
+position = Vector2(817, 119)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=184386985]
+position = Vector2(124, 129.5)
+shape = SubResource("RectangleShape2D_khhxn")
+
+[node name="Tree" type="StaticBody2D" parent="." unique_id=528985715]
+position = Vector2(585, 276)
+script = ExtResource("2_w4qq1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Tree" unique_id=1796547392]
+position = Vector2(88.625015, 79.99999)
+scale = Vector2(6.28125, 6.4027777)
+texture = ExtResource("2_txmk2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tree" unique_id=627249373]
+position = Vector2(83.62506, 79)
+shape = SubResource("RectangleShape2D_s1fef")
+
+[node name="ProgressBar" type="ProgressBar" parent="Tree" unique_id=447564727]
+offset_left = 24.625061
+offset_top = -97.0
+offset_right = 150.62506
+offset_bottom = -70.0
+max_value = 1000.0
+value = 1000.0
+
+[node name="Rat" parent="." unique_id=1118625447 instance=ExtResource("4_m5mgf")]
+position = Vector2(254, 308)
+scale = Vector2(0.5, 0.5)
+
+[node name="Snowball" parent="." unique_id=2136167031 instance=ExtResource("5_emkrx")]
+position = Vector2(833, -270)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=478409117]
+
+[node name="SnowLabel" type="Label" parent="CanvasLayer" unique_id=2134570843]
+offset_left = 17.0
+offset_top = 1.0
+offset_right = 128.0
+offset_bottom = 56.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0.012617188, 0.3372549)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "Snow"
+
+[node name="SnowflakeSpawner" type="Node2D" parent="." unique_id=1595343217]
+script = ExtResource("8_y3jn2")
+snowflake_scene = ExtResource("9_yur6x")
+
+[node name="SnowStopZone" type="Area2D" parent="." unique_id=11388828]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SnowStopZone" unique_id=612368403]
+position = Vector2(576.5, 636)
+shape = SubResource("RectangleShape2D_qsuaf")
+
+[node name="King" type="CharacterBody2D" parent="." unique_id=132520769]
+visible = false
+position = Vector2(31, 143)
+script = ExtResource("10_na5tu")
+speed = 30.0
+damage_to_tree = 300
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="King" unique_id=2007656986]
+position = Vector2(230.00003, 21.000015)
+scale = Vector2(7.4210525, 8.681818)
+sprite_frames = SubResource("SpriteFrames_s1fef")
+animation = &"Front king"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="King" unique_id=408339128]
+position = Vector2(227, 18.25)
+shape = SubResource("RectangleShape2D_oiypb")
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="King" unique_id=1485713473]
+stream = ExtResource("13_bqa5m")
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="King" unique_id=2035577094]
+stream = ExtResource("14_a0bac")
+
+[node name="EndScreen" type="Panel" parent="." unique_id=622318452]
+process_mode = 2
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ResultLabel" type="Label" parent="EndScreen" unique_id=953395105]
+layout_mode = 0
+offset_left = 582.0
+offset_top = 284.0
+offset_right = 671.0
+offset_bottom = 351.0
+theme_override_font_sizes/font_size = 48
+text = "Win"
+
+[node name="RestartButton" type="Button" parent="EndScreen" unique_id=56673043]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Заного"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=820027725]
+position = Vector2(-4, -16)
